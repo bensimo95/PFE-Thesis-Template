@@ -1,0 +1,165 @@
+% =============================================================================
+% Chapter 2 -- Methodology / Proposed Approach
+% -----------------------------------------------------------------------------
+% This chapter is the heart of the thesis. Describe what YOU designed,
+% precisely enough that someone else could reproduce it. Save discussion
+% and motivation for later -- this chapter is "the what", not "the why".
+%
+% Typical structure:
+%   2.1 Design Principles  -- the rules your design follows
+%   2.2 System Overview    -- one figure + one paragraph per component
+%   2.3 Component A        -- detail
+%   2.4 Component B        -- detail
+%   2.5 Algorithm / Protocol  -- pseudocode block
+%
+% Length budget: 10--20 pages.
+% =============================================================================
+\chapter{Methodology}
+\label{chap:method}
+
+This chapter presents the design of the proposed approach. The
+chapter is descriptive, not argumentative: motivation is in
+Chapter~\ref{chap:bg} and evaluation is in Chapter~\ref{chap:results}.
+
+% -----------------------------------------------------------------------------
+\section{Design Principles}
+
+% State 3--5 principles that constrain your design. Each principle is one
+% short paragraph: principle, why it matters, what it rules out. The
+% reader should be able to predict your design choices from these.
+
+The design follows three principles:
+
+\begin{enumerate}[nosep, leftmargin=*]
+  \item \textbf{Principle one.} One sentence stating the principle, one
+        sentence explaining why it matters, one sentence on what design
+        choices it forbids.
+  \item \textbf{Principle two.} Same pattern.
+  \item \textbf{Principle three.} Same pattern.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+\section{System Overview}
+
+% This is the place for ONE architecture figure. Caption fully self-contained:
+% a reader should understand the figure without reading the surrounding text.
+
+% This figure uses the tpl/* TikZ styles defined in main.tex.
+% Edit the labels to fit your own architecture; delete arrows or boxes
+% you do not need.
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[node distance=0.55cm and 2.4cm, font=\small]
+    % --- three clients (left column) -----------------------------------
+    \node[tpl/boxA] (c1) {Client 1\\\footnotesize(local data)};
+    \node[tpl/boxA, below=of c1] (c2) {Client 2\\\footnotesize(local data)};
+    \node[tpl/boxA, below=of c2] (c3) {Client 3\\\footnotesize(local data)};
+    % --- coordinator (right) -------------------------------------------
+    \node[tpl/server, right=of c2] (srv) {Coordinator\\(aggregation)};
+    % --- updates: clients -> server (solid) ----------------------------
+    \draw[tpl/strong] (c1.east) -- (srv.west);
+    \draw[tpl/strong] (c2.east) -- (srv.west);
+    \draw[tpl/strong] (c3.east) -- (srv.west);
+    % --- broadcast: server -> clients (dashed) -------------------------
+    \draw[tpl/dashed] (srv.north west) to[bend left=18] (c1.east);
+    \draw[tpl/dashed] (srv.south west) to[bend right=18] (c3.east);
+    % --- annotations ---------------------------------------------------
+    \node[tpl/margin, above=0.0cm of c1.north east, xshift=1.2cm]
+       {\textbf{updates}};
+    \node[tpl/margin, below=0.0cm of c3.south east, xshift=1.2cm]
+       {\textbf{broadcast}};
+  \end{tikzpicture}
+  \caption[System overview: client--coordinator architecture]
+          {System overview. Three clients hold local data shards.
+           Solid arrows: clients send updates to the coordinator;
+           dashed arrows: coordinator broadcasts the aggregated model
+           back. Replace the labels with the names from your own
+           system.}
+  \label{fig:overview}
+\end{figure}
+
+Walk the reader through Figure~\ref{fig:overview} once, in plain text:
+what enters on the left, what leaves on the right, and what each
+component does. One paragraph is enough; details belong in the
+component sections below.
+
+Figure~\ref{fig:pipeline} shows the end-to-end pipeline a single
+client follows. Each stage is one of the components detailed below.
+
+\begin{figure}[ht]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[node distance=0.45cm, font=\small]
+    \node[tpl/boxB] (d) {Raw\\data};
+    \node[tpl/boxC, right=of d] (p) {Preprocess};
+    \node[tpl/boxA, right=of p] (m) {Train\\model};
+    \node[tpl/boxA, right=of m] (e) {Evaluate};
+    \node[tpl/boxB, right=of e] (r) {Report};
+    \draw[tpl/flow] (d) -- (p);
+    \draw[tpl/flow] (p) -- (m);
+    \draw[tpl/flow] (m) -- (e);
+    \draw[tpl/flow] (e) -- (r);
+  \end{tikzpicture}}
+  \caption[End-to-end pipeline of a single client]
+          {End-to-end pipeline. Data flows left to right; each stage
+           is described in the corresponding section below.}
+  \label{fig:pipeline}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\section{Component A}
+
+% Give each major component its own section. Use the following template:
+%   - One paragraph: what it does and where it sits in the system.
+%   - One paragraph: how it does it -- the equations/data structures.
+%   - One paragraph: configuration choices (hyperparameters, knobs).
+
+State what Component A does. Then state how, with equations if
+needed:
+\begin{equation}
+  z = g(x, \theta_A).
+  \label{eq:componentA}
+\end{equation}
+Then state the configuration: any hyperparameter that matters for the
+results in Chapter~\ref{chap:results}.
+
+% -----------------------------------------------------------------------------
+\section{Component B}
+
+Same template. If two components are tightly coupled (e.g.\ encoder and
+decoder), keep them together; otherwise give each its own section.
+
+% -----------------------------------------------------------------------------
+\section{Algorithm / Protocol}
+
+% Pseudocode environments (the {algorithm}/{algorithmic} packages are
+% loaded in the preamble) keep the protocol unambiguous. Use a one-line
+% summary above the algorithm to orient the reader.
+
+The training procedure is summarised in Algorithm~\ref{alg:main}:
+clients receive the current parameters, take one local step, and send
+their update to the server, which averages the updates.
+
+\begin{algorithm}[ht]
+  \caption{Outline of the proposed training procedure.}
+  \label{alg:main}
+  \begin{algorithmic}[1]
+    \REQUIRE Initial parameters $\theta_0$, learning rate $\eta$, rounds $R$
+    \ENSURE Trained parameters $\theta_R$
+    \FOR{$r = 1$ to $R$}
+      \FOR{each client $k$ \textbf{in parallel}}
+        \STATE $\theta_k \gets \theta_{r-1} - \eta \nabla \mathcal{L}_k(\theta_{r-1})$
+      \ENDFOR
+      \STATE $\theta_r \gets \tfrac{1}{K}\sum_{k=1}^{K} \theta_k$
+        \quad \emph{// aggregate}
+    \ENDFOR
+    \RETURN $\theta_R$
+  \end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------------------------
+\section{Summary}
+
+Close the chapter with a one-paragraph recap pointing to
+Chapter~\ref{chap:results} for the empirical evaluation. Do not
+re-argue or re-motivate.

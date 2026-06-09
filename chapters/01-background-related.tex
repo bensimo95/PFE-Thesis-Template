@@ -1,0 +1,114 @@
+% =============================================================================
+% Chapter 1 -- Background and Related Work
+% -----------------------------------------------------------------------------
+% This merged chapter has TWO top-level sections:
+%   1.1 Background  -- the technical concepts the reader needs to follow
+%   1.2 Related Work -- what other authors have done, organised by theme
+% Inside each, use \subsection and \subsubsection (already numbered, see
+% \setcounter{secnumdepth}{3} in main.tex).
+%
+% Length budget: typically 15--25 pages for a master's thesis.
+%
+% Both label keys below are at the CHAPTER level on purpose: any
+% "Chapter~\ref{chap:related}" from elsewhere will still render the
+% correct chapter number, even though Related Work is now a section.
+% =============================================================================
+\chapter{Background and Related Work}
+\label{chap:bg}
+\label{chap:related}
+
+This chapter sets the stage in two halves. Section~\ref{sec:bg}
+introduces the technical concepts a reader needs to follow the rest
+of the thesis; do not assume the reader is an expert in your
+sub-field. Section~\ref{sec:related} reviews the prior work most
+directly comparable to ours, organised by theme rather than by year.
+
+% =============================================================================
+\section{Background}
+\label{sec:bg}
+
+% -----------------------------------------------------------------------------
+\subsection{First Building Block}
+
+% Define ONE concept per subsection: the term, what it does, the
+% standard reference, the formula (if any). Resist the urge to write a
+% textbook -- include only what your later chapters depend on.
+
+Define your first technical concept. State it precisely, in one
+sentence. Give the canonical reference~\citep{example2024}. Add a
+formula if it clarifies more than text would:
+\begin{equation}
+  y = f(x; \theta), \quad \theta \in \mathbb{R}^d.
+  \label{eq:example}
+\end{equation}
+Equation~\eqref{eq:example} can be cited later as needed.
+
+% -----------------------------------------------------------------------------
+\subsection{Second Building Block}
+
+Define your second concept following the same template. Aim for
+density: a sentence that does nothing for the rest of the thesis
+should be deleted.
+
+\subsubsection{A finer-grained sub-topic}
+
+When a building block has internal pieces, use a \texttt{subsubsection}
+for each. They are still numbered (e.g.\ 1.1.2.1) because
+\verb|\setcounter{secnumdepth}{3}| is set in the preamble.
+
+% -----------------------------------------------------------------------------
+\subsection{Third Building Block}
+
+If you find yourself writing five or more subsections under Background,
+ask whether some belong in Methodology instead. Background is for
+\emph{shared} concepts; Methodology is for what \emph{you} did with them.
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+This section reviews prior work along three (or four) themes that
+matter for the contribution claimed in the Introduction. Within each
+theme, group works by approach rather than by date.
+
+% -----------------------------------------------------------------------------
+\subsection{Theme One}
+
+Open each theme with a one-paragraph orientation: what subproblem is
+being addressed, and what counts as a solution. Then describe two to
+four representative works in turn~\citep{example2024, exampleB2025},
+ending each with a single explicit comparison to your own work
+(``unlike X, this thesis ...'').
+
+% -----------------------------------------------------------------------------
+\subsection{Theme Two}
+
+Same pattern. Use \verb|\citep{key}| for parenthetical citations and
+\verb|\citet{key}| if the author's name is part of your sentence.
+
+% -----------------------------------------------------------------------------
+\subsection{Theme Three}
+
+A third theme that overlaps with your contribution. If two recent
+works are very close, dedicate a short paragraph to drawing the line
+between them and you.
+
+% -----------------------------------------------------------------------------
+\subsection{Research Gaps and Open Questions}
+
+% End Related Work with an explicit "gap analysis" -- a numbered list of
+% the 2--3 holes in the literature that your thesis fills. The reader
+% should be able to map each gap to one of your contributions.
+
+This survey reveals the following gaps, which the thesis addresses:
+
+\begin{enumerate}[nosep, leftmargin=*]
+  \item \textbf{Gap 1.} State what is missing in current work and why
+        it matters. Point to the contribution that closes it.
+  \item \textbf{Gap 2.} Same pattern.
+  \item \textbf{Gap 3.} Same pattern.
+\end{enumerate}
+
+\paragraph{Positioning.} A short closing paragraph that says, in one
+sentence, where on the map of prior work your thesis sits and why no
+existing work occupies the same point.

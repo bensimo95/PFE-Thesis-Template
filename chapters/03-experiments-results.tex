@@ -1,0 +1,203 @@
+% =============================================================================
+% Chapter 3 -- Experiments and Results
+% -----------------------------------------------------------------------------
+% This merged chapter has two top-level sections:
+%   3.1 Experimental Setup   -- WHAT you ran, on WHICH data, with WHICH metric
+%   3.2 Experimental Results -- WHAT happened, reported with tables/figures
+%
+% Two rules for this chapter:
+%   1. Every number that appears anywhere in the thesis (Abstract, Conclusion)
+%      must be derivable from a table or figure in this chapter.
+%   2. Do not interpret here. Interpretation goes in Chapter 4.
+%
+% Length budget: 15--25 pages combined.
+% =============================================================================
+\chapter{Experiments and Results}
+\label{chap:experiments}
+\label{chap:results}
+
+% =============================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+% -----------------------------------------------------------------------------
+\subsection{Datasets}
+
+For each dataset, give: (a) a one-sentence description of what it
+contains, (b) the size (number of examples / classes / splits),
+(c) why you chose it, and (d) the exact version or release date so
+the reader can reproduce.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    \textbf{Dataset} & \textbf{\# train} & \textbf{\# test} & \textbf{License / source} \\
+    \midrule
+    Dataset A & 10{,}000 & 1{,}000 & CC-BY-4.0, \texttt{example.org/A} \\
+    Dataset B &  5{,}000 &   500   & MIT, \texttt{example.org/B} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Datasets used in the experiments.}
+  \label{tab:datasets}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Evaluation Metrics}
+
+State the metric in plain words, then give the formula, then state how
+it is computed in practice (so an examiner can spot trivial bugs):
+\begin{equation}
+  \text{Accuracy} = \frac{1}{N}\sum_{i=1}^{N} \mathbb{1}[\hat{y}_i = y_i].
+  \label{eq:accuracy}
+\end{equation}
+
+If you use a non-standard metric, justify it in one paragraph and
+compare with what the reader would have expected.
+
+% -----------------------------------------------------------------------------
+\subsection{Implementation Details}
+
+Software stack (framework + version), hardware (single line, e.g.\
+``one NVIDIA workstation, 32~GB GPU memory''), training budget
+(hours), seed policy (one or n seeds; if one, say so honestly).
+
+% -----------------------------------------------------------------------------
+\subsection{Baselines}
+
+List every baseline you compare against in one short paragraph each:
+what it does, why it is the right baseline, where its number comes
+from (you re-ran it / quoted from paper X).
+
+% =============================================================================
+\section{Experimental Results}
+\label{sec:results}
+
+% -----------------------------------------------------------------------------
+\subsection{Main Result}
+
+Open with the strongest, most defensible number. Put it in a table
+and refer to it in the text. The reader should not have to hunt.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Method} & \textbf{Metric A (\%)} & \textbf{Metric B (\%)} \\
+    \midrule
+    Baseline                & 70.0 & 65.0 \\
+    Strong baseline         & 75.0 & 70.0 \\
+    \textbf{Proposed}       & \textbf{78.5} & \textbf{73.2} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Main result. The proposed approach improves over the
+           strongest baseline by $+3.5$ on metric A and $+3.2$ on
+           metric B. Numbers in bold are the best in their column.}
+  \label{tab:main}
+\end{table}
+
+Refer to the table once explicitly: ``Table~\ref{tab:main} shows that
+the proposed approach reaches 78.5\% on metric A, $+3.5$~pp above the
+strongest baseline.'' One sentence. Save the discussion for
+Chapter~\ref{chap:discussion}.
+
+Figure~\ref{fig:bars} visualises the same numbers; a bar chart is
+usually clearer than a table once you have more than two methods or
+two metrics.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar=4pt, bar width=14pt,
+      width=11cm, height=6cm,
+      enlarge x limits=0.25,
+      ylabel={Score (\%)}, ymin=55, ymax=88,
+      symbolic x coords={Baseline, Strong, Proposed},
+      xtick=data,
+      nodes near coords, nodes near coords align={vertical},
+      every node near coord/.append style={font=\footnotesize},
+      legend pos=north west, legend cell align={left},
+      grid=major, grid style={gray!20, dashed},
+    ]
+      \addplot+[fill=boxAfill, draw=boxAborder] coordinates
+        {(Baseline,70) (Strong,75) (Proposed,78.5)};
+      \addplot+[fill=boxBfill, draw=boxBborder] coordinates
+        {(Baseline,65) (Strong,70) (Proposed,73.2)};
+      \legend{Metric A, Metric B}
+    \end{axis}
+  \end{tikzpicture}
+  \caption[Main result: bar chart]
+          {Main result, per metric. Same numbers as
+           Table~\ref{tab:main}.}
+  \label{fig:bars}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection{Ablations}
+
+For each component you claim is important, remove it and show the
+effect. One row in a table per ablation. If an ablation \emph{helps},
+report that honestly -- the committee notices.
+
+% -----------------------------------------------------------------------------
+\subsection{Robustness / Multi-seed}
+
+% Anything you ran multiple times: report mean and standard deviation
+% with the number of seeds. This is what turns "single-seed luck" into
+% an answer your committee will believe.
+
+We re-ran the headline configuration on three random seeds.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Seed} & 42 & 43 & 44 \\
+    \midrule
+    Metric A (\%) & 78.5 & 78.9 & 78.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-seed result. Mean $78.5\pm0.4$\%; conclusion is not
+           seed-specific.}
+  \label{tab:seeds}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      xlabel={Seed}, ylabel={Score (\%)},
+      width=11cm, height=6cm,
+      xtick={42,43,44}, xticklabel style={font=\small},
+      ymin=66, ymax=82,
+      legend pos=south east, legend cell align={left},
+      grid=major, grid style={gray!20, dashed},
+      mark size=2.6pt,
+    ]
+      \addplot[mark=*,        color=gray]       coordinates
+        {(42,70.1) (43,70.3) (44,69.8)};
+      \addplot[mark=square*,  color=boxBborder] coordinates
+        {(42,75.0) (43,75.4) (44,74.9)};
+      \addplot[mark=triangle*,color=boxAborder, very thick] coordinates
+        {(42,78.5) (43,78.9) (44,78.0)};
+      \legend{Baseline, Strong baseline, Proposed}
+    \end{axis}
+  \end{tikzpicture}
+  \caption[Per-seed scores]
+          {Per-seed scores for the three methods. Same data as
+           Table~\ref{tab:seeds}; the proposed method (red triangles)
+           is consistently above both baselines across all three
+           seeds.}
+  \label{fig:seeds}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection{Summary}
+
+One paragraph that lists the empirical claims your thesis now stands on.
+Each claim should be one sentence and should map to a table or figure
+above. Stop -- do not interpret here.

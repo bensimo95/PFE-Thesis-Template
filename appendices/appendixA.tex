@@ -1,0 +1,72 @@
+% =============================================================================
+% Appendix A
+% -----------------------------------------------------------------------------
+% Appendices hold material that would interrupt the main text but is needed
+% for full reproducibility or completeness.  Typical contents:
+%
+%   - Long tables of per-configuration / per-seed results.
+%   - Full hyperparameter tables.
+%   - Derivations or proofs the main text only quotes.
+%   - Survey instruments, prompts, or example outputs.
+%   - Code listings (use the {lstlisting} environment).
+%
+% Anything in the main body cannot depend on an appendix to be understood.
+% Cross-reference into appendices with Appendix~\ref{appendix:A}.
+% =============================================================================
+\chapter{Appendix Title}
+\label{appendix:A}
+
+This appendix collects supporting material referenced from the main
+chapters. Each section is self-contained: a reader who reads only this
+appendix should still be able to follow.
+
+% -----------------------------------------------------------------------------
+\section{Full Hyperparameter Settings}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    \textbf{Hyperparameter} & \textbf{Value} \\
+    \midrule
+    Learning rate           & $1\!\times\!10^{-4}$ \\
+    Batch size              & 32 \\
+    Epochs                  & 10 \\
+    Optimiser               & AdamW \\
+    Weight decay            & $1\!\times\!10^{-2}$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Complete hyperparameter settings used in
+           Chapter~\ref{chap:results}.}
+  \label{tab:hyperparams}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Per-seed Detailed Results}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Method} & \textbf{Seed 42} & \textbf{Seed 43} & \textbf{Seed 44} \\
+    \midrule
+    Baseline           & 70.1 & 70.3 & 69.8 \\
+    Strong baseline    & 75.0 & 75.4 & 74.9 \\
+    Proposed           & 78.5 & 78.9 & 78.0 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-seed accuracy in Chapter~\ref{chap:results}.}
+  \label{tab:perseed}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\section{Reproducibility}
+
+\paragraph{Code.} The implementation is available at
+\texttt{[your repository URL]}.
+\paragraph{Environment.} Python~3.X, with versions pinned in
+\texttt{requirements.txt}.
+\paragraph{Data.} Datasets used are listed in Table~\ref{tab:datasets};
+download scripts are in \texttt{scripts/download\_data.sh}.

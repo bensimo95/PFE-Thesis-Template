@@ -1,0 +1,128 @@
+% =============================================================================
+% Introduction -- UNNUMBERED, behaves like the Abstract in the table of
+% contents.  Inside the body the five conventional parts (Motivation,
+% Problem Statement, Research Questions, Objectives, Contributions) appear
+% as bold headings (\section*) but NOT as TOC entries.
+%
+% Goal of this chapter:  in 5--8 pages, convince the reader of three things
+%   (a) the problem matters and is not solved,
+%   (b) you have a specific question, narrower than the problem,
+%   (c) you contribute something concrete and measurable.
+% =============================================================================
+\chapter*{Introduction}
+\phantomsection
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{INTRODUCTION}{INTRODUCTION}
+
+% ----------------------------------------------------------------------------
+\section*{Motivation}
+
+% Tell the reader WHY this work exists. Three short paragraphs are usually
+% enough: (1) what is happening in the field, (2) what hurts because it is
+% not solved, (3) why now -- what makes addressing it feasible or urgent
+% in 2026.  Cite the strongest 3--5 references that anchor each claim.
+
+Begin with one paragraph that situates the reader in the broader area
+of your thesis -- the technology trend, the application domain, or the
+real-world phenomenon you study. Cite one or two landmark
+references~\citep{example2024}. Avoid jargon; an examiner from a
+neighbouring field should still follow.
+
+Continue with one paragraph that names the concrete pain point: what
+fails today, where, for whom, and at what cost. This is the place to
+quote the strongest survey or position paper in your area.
+
+Close with one paragraph on why this thesis exists \emph{now}: a new
+dataset, regulation, capability or contradiction in the literature
+that opens the question.
+
+% ----------------------------------------------------------------------------
+\section*{Problem Statement}
+
+% A single sentence in italics (or in a quote block) that names the
+% question. Followed by 2--4 sentences that scope it -- what is in, what
+% is out -- and why answering it is non-trivial.
+
+\begin{quote}
+\emph{State the problem your thesis addresses in one focused sentence.
+The reader should be able to repeat it back to you.}
+\end{quote}
+
+\noindent Explain what makes this problem hard: why a naive approach
+fails, what constraint excludes the obvious solution, and what an
+acceptable answer would even look like. Reference an upcoming chapter
+where the difficulty is unpacked in detail
+(Chapter~\ref{chap:bg}).
+
+% ----------------------------------------------------------------------------
+\section*{Research Questions}
+
+% Each RQ should be (a) a question (with a question mark), (b) decidable
+% by the experiments you actually run, (c) answerable in one paragraph
+% in the Conclusion. 3--4 RQs is typical for a master's thesis. Number
+% them so later chapters can refer back ("RQ2", "RQ3").
+
+To address the problem above, the thesis investigates the following
+research questions:
+
+\begin{enumerate}[label=\textbf{RQ\arabic*:}, leftmargin=2.5em]
+  \item \emph{First research question?} A short paragraph explaining
+        the scope of the question, the variable being tested, and how
+        it is measured.
+  \item \emph{Second research question?} Same pattern.
+  \item \emph{Third research question?} Same pattern.
+  \item \emph{Fourth research question (optional)?} Same pattern.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\section*{Objectives}
+
+% The Objectives section translates the RQs into verbs: \textbf{Design},
+% \textbf{Implement}, \textbf{Evaluate}, \textbf{Analyse}. Each objective
+% is a deliverable a committee member could check off.
+
+The specific objectives of this thesis are:
+
+\begin{enumerate}[nosep]
+  \item \textbf{Design} the proposed approach in enough detail that
+        someone else could implement it.
+  \item \textbf{Implement} a working prototype that exercises every
+        component of the design.
+  \item \textbf{Evaluate} the prototype against a clearly stated
+        baseline on a clearly stated benchmark.
+  \item \textbf{Analyse} the results and identify the practical and
+        theoretical implications.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\section*{Contributions}
+
+% List the 3--5 most defensible things THIS thesis adds to what already
+% exists. Each contribution should be (a) novel -- not just a re-implementation,
+% (b) verifiable -- pointing to evidence in your results chapter,
+% (c) honest -- if it is small, say so.
+
+The main contributions of this thesis are:
+
+\begin{enumerate}[nosep]
+  \item A \textbf{design} for [your approach], detailed in
+        Chapter~\ref{chap:method}.
+  \item An \textbf{open-source implementation} that reproduces every
+        number in Chapter~\ref{chap:results}.
+  \item A \textbf{quantitative evaluation} on [benchmark], reporting
+        [main metric] with [statistical treatment].
+  \item A \textbf{discussion} of practical implications and limitations
+        in Chapter~\ref{chap:discussion}.
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% Thesis outline (optional last paragraph -- a one-sentence pointer to each
+% remaining chapter, so the reader knows where to look for what).
+% ----------------------------------------------------------------------------
+
+The remainder of the thesis is organised as follows.
+Chapter~\ref{chap:bg} reviews the background and related work.
+Chapter~\ref{chap:method} describes the proposed approach.
+Chapter~\ref{chap:results} reports the experimental setup and results.
+Chapter~\ref{chap:discussion} discusses the findings and concludes
+with directions for future work.
